@@ -2,19 +2,7 @@ import { useState } from "react";
 import reactLogo from "./assets/react.svg";
 import viteLogo from "/vite.svg";
 import "./App.css";
-
-function Card(props) {
-  return (
-    <div id="container">
-      <div className="name-image">
-        <h2 className="name">{props.name}</h2>
-        <img className="image" src={props.img}></img>
-      </div>
-      <p>{props.tel}</p>
-      <p>{props.email}</p>
-    </div>
-  );
-}
+import Card from "./Cards";
 function Title(props) {
   return <h1 className="title">My contacts</h1>;
 }
