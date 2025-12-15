@@ -3,34 +3,53 @@ import reactLogo from "./assets/react.svg";
 import viteLogo from "/vite.svg";
 import "./App.css";
 import Card from "./Cards";
+import contacts from "./contact";
 function Title(props) {
   return <h1 className="title">My contacts</h1>;
 }
 
+function createContact(contact) {
+  return (
+    <Card
+      //esta propiedad key es necesaria al momento de usar un componente (React lo solicita) ya que con este
+      // podemos identificar cada uno de los componentes "Card" que usaremos
+      key={contact.id}
+      //la palabra key es especial ya que no es un palabra prop que se pueda usar para llevarla a otro archivo,
+      //  toca coger otra para poder usarla entro archivo. key es especial ya que es solo para que react pueda
+      // diferenciar cada uno de los componentes Card
+      id={contact.id}
+      name={contact.name}
+      img={contact.imgUrl}
+      tel={contact.tel}
+      email={contact.email}
+    />
+  );
+}
 function App() {
   return (
     <div id="globalContainer">
       <Title />
-      <Card
-        name="Messi"
-        img="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg/250px-Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg"
-        tel="123456"
-        email="camilo@gmail.com"
+      {contacts.map(createContact)}
+      {/* <Card
+        name={contacts[0].name}
+        img={contacts[0].imgUrl}
+        tel={contacts[0].tel}
+        email={contacts[0].email}
       />
 
       <Card
-        name="Neymar"
-        img="https://tribunademinas.com.br/colunas/maistendencias/wp-content/uploads/2025/05/barcelona-desiste-de-neymar.webp"
-        tel="123456"
-        email="camilo@gmail.com"
+        name={contacts[1].name}
+        img={contacts[1].imgUrl}
+        tel={contacts[1].tel}
+        email={contacts[1].email}
       />
 
       <Card
-        name="Cristiano"
-        img="https://i.pinimg.com/736x/dd/ca/c0/ddcac000197127af854ba0c3ace89baa.jpg"
-        tel="123456"
-        email="camilo@gmail.com"
-      />
+        name={contacts[2].name}
+        img={contacts[2].imgUrl}
+        tel={contacts[2].tel}
+        email={contacts[2].email}
+      /> */}
     </div>
   );
 }
